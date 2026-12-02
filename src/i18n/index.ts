@@ -107,6 +107,7 @@ export const skillUrls: Record<string, string> = {
   'Windows':               'https://www.microsoft.com/windows',
   'macOS':                 'https://www.apple.com/macos/',
   'Bash':                  'https://www.gnu.org/software/bash/',
+  'Antigravity':           'https://antigravity.google/',
   'Claude Code':           'https://claude.ai/code',
   'Codex':                 'https://openai.com/index/openai-codex/',
   'Cursor':                'https://cursor.com',

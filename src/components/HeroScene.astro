@@ -1,0 +1,83 @@
+<hero-scene><slot /></hero-scene>
+
+<script>
+  class HeroScene extends HTMLElement {
+    private lifecycle?: AbortController;
+    private observer?: IntersectionObserver;
+    private release?: () => void;
+
+    connectedCallback() {
+      const lifecycle = new AbortController();
+      this.lifecycle = lifecycle;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let visible = false;
+      let failed = false;
+      let loading = false;
+
+      const refresh = async () => {
+        if (motion.matches) {
+          this.release?.();
+          this.release = undefined;
+          return;
+        }
+        if (!visible || failed || this.release || loading) return;
+        loading = true;
+        try {
+          const { mountHeroScene } = await import('../scripts/hero-scene');
+          await document.fonts.ready;
+          if (lifecycle.signal.aborted || motion.matches || !this.isConnected) return;
+          this.release = mountHeroScene(this);
+        } catch {
+          // Decoration must never prevent access to the page's content.
+          failed = true;
+        } finally {
+          loading = false;
+        }
+      };
+
+      motion.addEventListener('change', refresh, { signal: lifecycle.signal });
+      this.observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        void refresh();
+      });
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.lifecycle?.abort();
+      this.observer?.disconnect();
+      this.release?.();
+      this.release = undefined;
+    }
+  }
+
+  if (!customElements.get('hero-scene')) customElements.define('hero-scene', HeroScene);
+</script>
+
+<style is:global>
+  hero-scene {
+    display: block;
+    position: relative;
+    margin-bottom: 3rem;
+    isolation: isolate;
+  }
+
+  .hero-stagger > hero-scene { animation: none; }
+
+  hero-scene canvas {
+    position: absolute;
+    inset: -48px;
+    width: calc(100% + 96px);
+    height: calc(100% + 96px);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  hero-scene[data-active] canvas { opacity: 1; }
+  hero-scene[data-active] [data-hero-ink] { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    hero-scene[data-active] canvas { opacity: 0; }
+    hero-scene[data-active] [data-hero-ink] { opacity: 1; }
+  }
+</style>
