@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/miguelpadin/miguelpadin.github.io/compare/v0.10.0...v0.11.0) (2026-12-02)
+
+
+### Features
+
+* **animations:** add interactive ink and subtle section motion ([#52](https://github.com/miguelpadin/miguelpadin.github.io/issues/52)) ([5fc9673](https://github.com/miguelpadin/miguelpadin.github.io/commit/5fc96735d8cd07a49b7b741bd156619a07a114a0))
+
 ## [0.10.0](https://github.com/miguelpadin/miguelpadin.github.io/compare/v0.9.2...v0.10.0) (2026-11-16)
 
 
