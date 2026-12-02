@@ -1,5 +1,6 @@
 ---
 import type { Translations } from '../i18n';
+import HeroScene from './HeroScene.astro';
 
 interface Props {
   t: Translations;
@@ -8,15 +9,6 @@ const { t } = Astro.props;
 ---
 
 <section id="hero-section" class="relative min-h-screen flex flex-col justify-center px-8 pt-16 pb-16 overflow-clip">
-  <!-- Tone-on-tone morphing blobs: decorative backdrop, hidden from AT -->
-  <div class="hero-blob" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--second" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--third" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--fourth" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--fifth" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--sixth" aria-hidden="true"></div>
-  <div class="hero-blob hero-blob--seventh" aria-hidden="true"></div>
-
   <div class="max-w-5xl mx-auto w-full hero-stagger">
     <h1
       id="hero-name"
@@ -26,9 +18,10 @@ const { t } = Astro.props;
     </h1>
 
     <!-- Display name statement: shortened to avoid duplicating the full header name. -->
+    <HeroScene>
     <p
-      class="leading-none mb-12"
-      data-parallax="0.12"
+      class="leading-none"
+      data-hero-ink
       style="--i: 0;
         font-family: var(--font-display);
         font-weight: 900;
@@ -41,6 +34,7 @@ const { t } = Astro.props;
     >
       Miguel <span style="color: var(--color-accent);">Padín</span><span style="color: var(--color-accent);">.</span>
     </p>
+    </HeroScene>
 
     <!-- One thin hairline rule -->
     <div class="mb-12 w-full hero-rule" style="--i: 1; height: 1px; background: var(--color-border);"></div>

@@ -1,5 +1,6 @@
 ---
 import type { Translations } from '../i18n';
+import MotionSurface from './MotionSurface.astro';
 
 interface Props {
   t: Translations;
@@ -13,6 +14,7 @@ const { t } = Astro.props;
   aria-labelledby="experience-heading"
   style="background: var(--color-fg);"
 >
+  <MotionSurface effect="timeline" />
   <!-- Animated backdrop layers: slow drifting glow + grain, hidden from AT -->
   <div class="xp-glow" aria-hidden="true"></div>
   <div class="xp-glow xp-glow--b" aria-hidden="true"></div>
@@ -35,7 +37,7 @@ const { t } = Astro.props;
       {t.experience.label}
     </h2>
 
-    <div class="space-y-0">
+    <div class="space-y-0 experience-track">
       {t.experience.jobs.map((job, i) => (
         <div
           class="job-entry py-12"

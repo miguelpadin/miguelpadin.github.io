@@ -92,6 +92,30 @@ class SkillsLayoutTests(unittest.TestCase):
                 self.assertIn(language.casefold(), skills.inner_text().casefold())
                 self.assertIn(level, skills.inner_text())
 
+    def test_antigravity_has_its_official_link_in_every_locale(self):
+        for path in ("/", "/es/", "/gl/"):
+            with self.subTest(path=path):
+                skills = self.open_skills(path)
+                link = skills.get_by_role("link", name="Antigravity", exact=True)
+                self.assertEqual(link.count(), 1)
+                self.assertEqual(link.get_attribute("href"), "https://antigravity.google/")
+                self.assertEqual(link.get_attribute("target"), "_blank")
+                self.assertIn("noopener", link.get_attribute("rel"))
+
+    def test_gemini_is_absent_and_antigravity_keeps_its_link_in_every_locale(self):
+        for path, heading in (("/", "AI"), ("/es/", "IA"), ("/gl/", "IA")):
+            with self.subTest(path=path):
+                skills = self.open_skills(path)
+                group = skills.locator(".skill-group").filter(
+                    has=self.page.get_by_role("heading", name=heading, exact=True))
+                self.assertEqual(group.get_by_text("Gemini", exact=True).count(), 0)
+                link = group.get_by_role("link", name="Antigravity", exact=True)
+                self.assertEqual(link.count(), 1)
+                self.assertTrue(link.is_visible())
+                self.assertEqual(link.get_attribute("href"), "https://antigravity.google/")
+                self.assertEqual(link.get_attribute("target"), "_blank")
+                self.assertIn("noopener", link.get_attribute("rel"))
+
 
 if __name__ == "__main__":
     unittest.main()
